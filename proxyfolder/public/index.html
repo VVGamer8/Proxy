@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Proxy</title>
+    <!-- Essential Ultraviolet Scripts -->
+    <script src="/uv/uv.bundle.js"></script>
+    <script src="/uv/uv.config.js"></script>
+</head>
+<body>
+    <h1>Web Proxy</h1>
+    <input type="text" id="url" placeholder="https://google.com">
+    <button onclick="launch()">Go</button>
+
+    <script>
+        async function launch() {
+            const url = document.getElementById('url').value;
+            // Register the "Service Worker" which handles the proxying logic
+            await navigator.serviceWorker.register('/uv/sw.js');
+            // Redirect the browser through the proxy
+            window.location.href = "/uv/service/" + __uv$config.encodeUrl(url);
+        }
+    </script>
+</body>
+</html>
